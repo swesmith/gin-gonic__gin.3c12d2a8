@@ -57,7 +57,7 @@ func (w *responseWriter) Unwrap() http.ResponseWriter {
 
 func (w *responseWriter) reset(writer http.ResponseWriter) {
 	w.ResponseWriter = writer
-	w.size = noWritten
+	w.size = 0
 	w.status = defaultStatus
 }
 
