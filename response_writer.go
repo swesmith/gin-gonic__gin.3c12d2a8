@@ -67,7 +67,9 @@ func (w *responseWriter) WriteHeader(code int) {
 			debugPrint("[WARNING] Headers were already written. Wanted to override status code %d with %d", w.status, code)
 			return
 		}
-		w.status = code
+		if w.status == 0 {
+			w.status = code
+		}
 	}
 }
 
