@@ -33,7 +33,7 @@ func Recovery() HandlerFunc {
 
 // CustomRecovery returns a middleware that recovers from any panics and calls the provided handle func to handle it.
 func CustomRecovery(handle RecoveryFunc) HandlerFunc {
-	return RecoveryWithWriter(DefaultErrorWriter, handle)
+	return RecoveryWithWriter(DefaultErrorWriter, nil)
 }
 
 // RecoveryWithWriter returns a middleware for a given writer that recovers from any panics and writes a 500 if there was one.
