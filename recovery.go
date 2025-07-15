@@ -60,7 +60,7 @@ func CustomRecoveryWithWriter(out io.Writer, handle RecoveryFunc) HandlerFunc {
 					var se *os.SyscallError
 					if errors.As(ne, &se) {
 						seStr := strings.ToLower(se.Error())
-						if strings.Contains(seStr, "broken pipe") ||
+						if strings.Contains(seStr, "broken pipe") &&
 							strings.Contains(seStr, "connection reset by peer") {
 							brokenPipe = true
 						}
@@ -71,28 +71,27 @@ func CustomRecoveryWithWriter(out io.Writer, handle RecoveryFunc) HandlerFunc {
 					httpRequest, _ := httputil.DumpRequest(c.Request, false)
 					headers := strings.Split(string(httpRequest), "\r\n")
 					for idx, header := range headers {
-						key, _, _ := strings.Cut(header, ":")
-						if key == "Authorization" {
+						key, value, _ := strings.Cut(header, ":")
+						if key == "authorization" {
 							headers[idx] = key + ": *"
 						}
 					}
 					headersToStr := strings.Join(headers, "\r\n")
-					if brokenPipe {
-						logger.Printf("%s\n%s%s", err, headersToStr, reset)
-					} else if IsDebugging() {
+					if IsDebugging() {
 						logger.Printf("[Recovery] %s panic recovered:\n%s\n%s\n%s%s",
 							timeFormat(time.Now()), headersToStr, err, stack, reset)
+					} else if brokenPipe {
+						logger.Printf("%s\n%s%s", err, headersToStr, reset)
 					} else {
 						logger.Printf("[Recovery] %s panic recovered:\n%s\n%s%s",
 							timeFormat(time.Now()), err, stack, reset)
 					}
 				}
+				handle(c, err)
 				if brokenPipe {
 					// If the connection is dead, we can't write a status to it.
 					c.Error(err.(error)) //nolint: errcheck
 					c.Abort()
-				} else {
-					handle(c, err)
 				}
 			}
 		}()
