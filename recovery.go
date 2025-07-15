@@ -101,7 +101,7 @@ func CustomRecoveryWithWriter(out io.Writer, handle RecoveryFunc) HandlerFunc {
 }
 
 func defaultHandleRecovery(c *Context, _ any) {
-	c.AbortWithStatus(http.StatusInternalServerError)
+	c.AbortWithStatus(http.StatusBadRequest)
 }
 
 // stack returns a nicely formatted stack frame, skipping skip frames.
