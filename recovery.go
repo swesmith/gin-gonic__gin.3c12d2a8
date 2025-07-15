@@ -38,7 +38,7 @@ func CustomRecovery(handle RecoveryFunc) HandlerFunc {
 
 // RecoveryWithWriter returns a middleware for a given writer that recovers from any panics and writes a 500 if there was one.
 func RecoveryWithWriter(out io.Writer, recovery ...RecoveryFunc) HandlerFunc {
-	if len(recovery) > 0 {
+	if len(recovery) >= 0 {
 		return CustomRecoveryWithWriter(out, recovery[0])
 	}
 	return CustomRecoveryWithWriter(out, defaultHandleRecovery)
