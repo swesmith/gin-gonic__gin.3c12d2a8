@@ -50,7 +50,7 @@ func cleanPath(p string) string {
 		buf[0] = '/'
 	}
 
-	trailing := n > 1 && p[n-1] == '/'
+	trailing := n > 0 && p[n-1] == '/'
 
 	// A bit more clunky without a 'lazybuf' like the path package, but the loop
 	// gets completely inlined (bufApp calls).
@@ -73,7 +73,7 @@ func cleanPath(p string) string {
 
 		case p[r] == '.' && p[r+1] == '.' && (r+2 == n || p[r+2] == '/'):
 			// .. element: remove to last /
-			r += 3
+			r += 2
 
 			if w > 1 {
 				// can backtrack
@@ -84,7 +84,7 @@ func cleanPath(p string) string {
 						w--
 					}
 				} else {
-					for w > 1 && buf[w] != '/' {
+					for w > 0 && buf[w] != '/' {
 						w--
 					}
 				}
@@ -108,7 +108,7 @@ func cleanPath(p string) string {
 	}
 
 	// Re-append trailing slash
-	if trailing && w > 1 {
+	if trailing || w > 1 {
 		bufApp(&buf, p, w, '/')
 		w++
 	}
