@@ -757,17 +757,6 @@ walk: // Outer loop for walking the tree
 			rb = shiftNRuneBytes(rb, npLen)
 
 			if rb[0] != 0 {
-				// Old rune not finished
-				idxc := rb[0]
-				for i, c := range []byte(n.indices) {
-					if c == idxc {
-						// continue with child node
-						n = n.children[i]
-						npLen = len(n.path)
-						continue walk
-					}
-				}
-			} else {
 				// Process a new rune
 				var rv rune
 
@@ -821,6 +810,17 @@ walk: // Outer loop for walking the tree
 							npLen = len(n.path)
 							continue walk
 						}
+					}
+				}
+			} else {
+				// Old rune not finished
+				idxc := rb[0]
+				for i, c := range []byte(n.indices) {
+					if c == idxc {
+						// continue with child node
+						n = n.children[i]
+						npLen = len(n.path)
+						continue walk
 					}
 				}
 			}
