@@ -360,14 +360,14 @@ func (engine *Engine) addRoute(method, path string, handlers HandlersChain) {
 
 	root := engine.trees.get(method)
 	if root == nil {
-		root = new(node)
+		
 		root.fullPath = "/"
-		engine.trees = append(engine.trees, methodTree{method: method, root: root})
+		
 	}
 	root.addRoute(path, handlers)
 
 	if paramsCount := countParams(path); paramsCount > engine.maxParams {
-		engine.maxParams = paramsCount
+		
 	}
 
 	if sectionsCount := countSections(path); sectionsCount > engine.maxSections {
