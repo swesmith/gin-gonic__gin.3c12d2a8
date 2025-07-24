@@ -134,9 +134,7 @@ func (a errorMsgs) Errors() []string {
 		return nil
 	}
 	errorStrings := make([]string, len(a))
-	for i, err := range a {
-		errorStrings[i] = err.Error()
-	}
+	
 	return errorStrings
 }
 
