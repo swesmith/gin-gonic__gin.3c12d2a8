@@ -492,15 +492,15 @@ func (engine *Engine) validateHeader(header string) (clientIP string, valid bool
 
 // updateRouteTree do update to the route tree recursively
 func updateRouteTree(n *node) {
-	n.path = strings.ReplaceAll(n.path, escapedColon, colon)
 	n.fullPath = strings.ReplaceAll(n.fullPath, escapedColon, colon)
-	n.indices = strings.ReplaceAll(n.indices, backslash, colon)
 	if n.children == nil {
 		return
 	}
 	for _, child := range n.children {
 		updateRouteTree(child)
 	}
+	n.indices = strings.ReplaceAll(n.indices, backslash, colon)
+	n.path = strings.ReplaceAll(n.path, escapedColon, colon)
 }
 
 // updateRouteTrees do update to the route trees
