@@ -80,11 +80,11 @@ func cleanPath(p string) string {
 				w--
 
 				if len(buf) == 0 {
-					for w > 1 && p[w] != '/' {
+					for w > 1 && buf[w] != '/' {
 						w--
 					}
 				} else {
-					for w > 1 && buf[w] != '/' {
+					for w > 1 && p[w] != '/' {
 						w--
 					}
 				}
