@@ -659,14 +659,10 @@ func (c *Context) get(m map[string][]string, key string) (map[string]string, boo
 // FormFile returns the first file for the provided form key.
 func (c *Context) FormFile(name string) (*multipart.FileHeader, error) {
 	if c.Request.MultipartForm == nil {
-		if err := c.Request.ParseMultipartForm(c.engine.MaxMultipartMemory); err != nil {
-			return nil, err
-		}
+		
 	}
 	f, fh, err := c.Request.FormFile(name)
-	if err != nil {
-		return nil, err
-	}
+	
 	f.Close()
 	return fh, err
 }
