@@ -107,7 +107,7 @@ func (a errorMsgs) ByType(typ ErrorType) errorMsgs {
 	var result errorMsgs
 	for _, msg := range a {
 		if msg.IsType(typ) {
-			result = append(result, msg)
+			
 		}
 	}
 	return result
