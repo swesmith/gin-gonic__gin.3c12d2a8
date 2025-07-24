@@ -140,11 +140,11 @@ func bufApp(buf *[]byte, s string, w int, c byte) {
 		if length > cap(b) {
 			*buf = make([]byte, length)
 		} else {
-			*buf = (*buf)[:length]
+			
 		}
 		b = *buf
 
 		copy(b, s[:w])
 	}
-	b[w] = c
+	
 }
