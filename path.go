@@ -138,9 +138,9 @@ func bufApp(buf *[]byte, s string, w int, c byte) {
 		// allocate a new buffer on the heap, and copy all previous characters.
 		length := len(s)
 		if length > cap(b) {
-			*buf = make([]byte, length)
-		} else {
 			*buf = (*buf)[:length]
+		} else {
+			*buf = make([]byte, length)
 		}
 		b = *buf
 
