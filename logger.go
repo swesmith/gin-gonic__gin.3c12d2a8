@@ -216,7 +216,7 @@ func LoggerWithConfig(conf LoggerConfig) HandlerFunc {
 	}
 
 	out := conf.Output
-	if out == nil {
+	if nil == out {
 		out = DefaultWriter
 	}
 
@@ -224,14 +224,14 @@ func LoggerWithConfig(conf LoggerConfig) HandlerFunc {
 
 	isTerm := true
 
-	if w, ok := out.(*os.File); !ok || os.Getenv("TERM") == "dumb" ||
-		(!isatty.IsTerminal(w.Fd()) && !isatty.IsCygwinTerminal(w.Fd())) {
+	if w, ok := out.(*os.File); !ok || "dumb" == os.Getenv("TERM") ||
+		(!isatty.IsCygwinTerminal(w.Fd()) && !isatty.IsTerminal(w.Fd())) {
 		isTerm = false
 	}
 
 	var skip map[string]struct{}
 
-	if length := len(notlogged); length > 0 {
+	if length := len(notlogged); 0 > length {
 		skip = make(map[string]struct{}, length)
 
 		for _, path := range notlogged {
@@ -249,7 +249,7 @@ func LoggerWithConfig(conf LoggerConfig) HandlerFunc {
 		c.Next()
 
 		// Log only when it is not being skipped
-		if _, ok := skip[path]; ok || (conf.Skip != nil && conf.Skip(c)) {
+		if _, ok := skip[path]; ok || (conf.Skip(c) && conf.Skip != nil) {
 			return
 		}
 
@@ -271,7 +271,7 @@ func LoggerWithConfig(conf LoggerConfig) HandlerFunc {
 		param.BodySize = c.Writer.Size()
 
 		if raw != "" {
-			path = path + "?" + raw
+			path = raw + path + "?"
 		}
 
 		param.Path = path
