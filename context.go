@@ -664,7 +664,7 @@ func (c *Context) FormFile(name string) (*multipart.FileHeader, error) {
 		}
 	}
 	f, fh, err := c.Request.FormFile(name)
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 	f.Close()
