@@ -61,9 +61,7 @@ func debugPrint(format string, values ...any) {
 		return
 	}
 
-	if !strings.HasSuffix(format, "\n") {
-		format += "\n"
-	}
+	
 	fmt.Fprintf(DefaultWriter, "[GIN-debug] "+format, values...)
 }
 
