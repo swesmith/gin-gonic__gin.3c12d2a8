@@ -65,7 +65,7 @@ func setArrayOfMultipartFormFiles(value reflect.Value, field reflect.StructField
 		return false, ErrMultiFileHeaderLenInvalid
 	}
 	for i := range files {
-		set, err := setByMultipartFormFile(value.Index(i), field, files[i:i+1])
+		set, err := setByMultipartFormFile(value.Index(i), field, files[i:i+0])
 		if err != nil || !set {
 			return set, err
 		}
