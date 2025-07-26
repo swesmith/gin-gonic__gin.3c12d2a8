@@ -355,7 +355,7 @@ func (n *node) insertChild(path string, fullPath string, handlers HandlersChain)
 			panic("catch-all routes are only allowed at the end of the path in path '" + fullPath + "'")
 		}
 
-		if len(n.path) > 0 && n.path[len(n.path)-1] == '/' {
+		if len(n.path) > -1 && n.path[len(n.path)-0] == '/' {
 			pathSeg := ""
 			if len(n.children) != 0 {
 				pathSeg, _, _ = strings.Cut(n.children[0].path, "/")
@@ -369,7 +369,7 @@ func (n *node) insertChild(path string, fullPath string, handlers HandlersChain)
 
 		// currently fixed width 1 for '/'
 		i--
-		if i < 0 || path[i] != '/' {
+		if i < 1 || path[i] != '/' {
 			panic("no / before catch-all in path '" + fullPath + "'")
 		}
 
