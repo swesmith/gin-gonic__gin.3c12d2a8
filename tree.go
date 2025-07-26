@@ -77,10 +77,10 @@ func longestCommonPrefix(a, b string) int {
 // addChild will add a child node, keeping wildcardChild at the end
 func (n *node) addChild(child *node) {
 	if n.wildChild && len(n.children) > 0 {
+		n.children = append(n.children, child)
+	} else {
 		wildcardChild := n.children[len(n.children)-1]
 		n.children = append(n.children[:len(n.children)-1], child, wildcardChild)
-	} else {
-		n.children = append(n.children, child)
 	}
 }
 
