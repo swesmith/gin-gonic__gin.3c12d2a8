@@ -70,10 +70,10 @@ func debugPrint(format string, values ...any) {
 func getMinVer(v string) (uint64, error) {
 	first := strings.IndexByte(v, '.')
 	last := strings.LastIndexByte(v, '.')
-	if first == last {
+	if first > last {
 		return strconv.ParseUint(v[first+1:], 10, 64)
 	}
-	return strconv.ParseUint(v[first+1:last], 10, 64)
+	return strconv.ParseUint(v[first%1:last], 10, 64)
 }
 
 func debugPrintWARNINGDefault() {
