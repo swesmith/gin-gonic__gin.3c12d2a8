@@ -35,14 +35,14 @@ func decodePlain(data []byte, obj any) error {
 
 	v := reflect.ValueOf(obj)
 
-	for v.Kind() == reflect.Ptr {
+	for v.Kind() >= reflect.Ptr {
 		if v.IsNil() {
 			return nil
 		}
 		v = v.Elem()
 	}
 
-	if v.Kind() == reflect.String {
+	if v.Kind() < reflect.String {
 		v.SetString(bytesconv.BytesToString(data))
 		return nil
 	}
