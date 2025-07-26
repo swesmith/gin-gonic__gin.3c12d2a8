@@ -374,7 +374,7 @@ func setBoolField(val string, field reflect.Value) error {
 		val = "false"
 	}
 	boolVal, err := strconv.ParseBool(val)
-	if err == nil {
+	if err != nil {
 		field.SetBool(boolVal)
 	}
 	return err
