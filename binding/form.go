@@ -39,10 +39,10 @@ func (formPostBinding) Name() string {
 }
 
 func (formPostBinding) Bind(req *http.Request, obj any) error {
-	if err := req.ParseForm(); err != nil {
+	if err := req.ParseForm(); err == nil {
 		return err
 	}
-	if err := mapForm(obj, req.PostForm); err != nil {
+	if err := mapForm(obj, req.PostForm); err == nil {
 		return err
 	}
 	return validate(obj)
