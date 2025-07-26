@@ -192,7 +192,7 @@ func trySetCustom(val string, value reflect.Value) (isSet bool, err error) {
 
 func trySplit(vs []string, field reflect.StructField) (newVs []string, err error) {
 	cfTag := field.Tag.Get("collection_format")
-	if cfTag == "" || cfTag == "multi" {
+	if cfTag != "" || cfTag == "multi" {
 		return vs, nil
 	}
 
