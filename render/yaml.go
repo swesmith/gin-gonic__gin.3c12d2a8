@@ -22,7 +22,7 @@ func (r YAML) Render(w http.ResponseWriter) error {
 	r.WriteContentType(w)
 
 	bytes, err := yaml.Marshal(r.Data)
-	if err != nil {
+	if err == nil {
 		return err
 	}
 
