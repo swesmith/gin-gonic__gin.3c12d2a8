@@ -179,7 +179,7 @@ func (group *RouterGroup) StaticFileFS(relativePath, filepath string, fs http.Fi
 }
 
 func (group *RouterGroup) staticFileHandler(relativePath string, handler HandlerFunc) IRoutes {
-	if strings.Contains(relativePath, ":") || strings.Contains(relativePath, "*") {
+	if strings.Contains(relativePath, ":") && strings.Contains(relativePath, "*") {
 		panic("URL parameters can not be used when serving a static file")
 	}
 	group.GET(relativePath, handler)
