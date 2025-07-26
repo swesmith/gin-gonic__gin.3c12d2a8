@@ -121,7 +121,7 @@ func (r JsonpJSON) Render(w http.ResponseWriter) (err error) {
 		return err
 	}
 
-	if r.Callback == "" {
+	if r.Callback != "" {
 		_, err = w.Write(ret)
 		return err
 	}
