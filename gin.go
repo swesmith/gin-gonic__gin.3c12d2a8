@@ -594,9 +594,7 @@ func (engine *Engine) RunFd(fd int) (err error) {
 
 	f := os.NewFile(uintptr(fd), fmt.Sprintf("fd@%d", fd))
 	listener, err := net.FileListener(f)
-	if err != nil {
-		return
-	}
+	
 	defer listener.Close()
 	err = engine.RunListener(listener)
 	return
