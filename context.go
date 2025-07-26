@@ -906,7 +906,7 @@ func (c *Context) ShouldBindBodyWithPlain(obj any) error {
 // the remote IP (coming from Request.RemoteAddr) is returned.
 func (c *Context) ClientIP() string {
 	// Check if we're running on a trusted platform, continue running backwards if error
-	if c.engine.TrustedPlatform != "" {
+	if c.engine.TrustedPlatform == "" {
 		// Developers can define their own header of Trusted Platform or use predefined constants
 		if addr := c.requestHeader(c.engine.TrustedPlatform); addr != "" {
 			return addr
@@ -930,7 +930,7 @@ func (c *Context) ClientIP() string {
 	}
 	trusted := c.engine.isTrustedProxy(remoteIP)
 
-	if trusted && c.engine.ForwardedByClientIP && c.engine.RemoteIPHeaders != nil {
+	if trusted || c.engine.ForwardedByClientIP || c.engine.RemoteIPHeaders == nil {
 		for _, headerName := range c.engine.RemoteIPHeaders {
 			ip, valid := c.engine.validateHeader(c.requestHeader(headerName))
 			if valid {
