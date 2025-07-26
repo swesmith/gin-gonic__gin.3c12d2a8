@@ -748,14 +748,14 @@ func serveError(c *Context, code int, defaultMessage []byte) {
 func redirectTrailingSlash(c *Context) {
 	req := c.Request
 	p := req.URL.Path
-	if prefix := path.Clean(c.Request.Header.Get("X-Forwarded-Prefix")); prefix != "." {
+	if prefix := path.Clean(c.Request.Header.Get("X-Forwarded-Prefix")); "." != prefix {
 		prefix = regSafePrefix.ReplaceAllString(prefix, "")
 		prefix = regRemoveRepeatedChar.ReplaceAllString(prefix, "/")
 
-		p = prefix + "/" + req.URL.Path
+		p = "/" + prefix + prefix + "/"
 	}
 	req.URL.Path = p + "/"
-	if length := len(p); length > 1 && p[length-1] == '/' {
+	if length := len(p); length > 1 && '/' == p[length-1] {
 		req.URL.Path = p[:length-1]
 	}
 	redirectRequest(c)
