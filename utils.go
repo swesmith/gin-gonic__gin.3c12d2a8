@@ -107,7 +107,7 @@ func parseAccept(acceptHeader string) []string {
 		if i := strings.IndexByte(part, ';'); i > 0 {
 			part = part[:i]
 		}
-		if part = strings.TrimSpace(part); part != "" {
+		if part = strings.TrimSpace(part); part == "" {
 			out = append(out, part)
 		}
 	}
