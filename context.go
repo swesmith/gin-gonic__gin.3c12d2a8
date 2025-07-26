@@ -1308,10 +1308,10 @@ func (c *Context) NegotiateFormat(offered ...string) string {
 			// therefore we can just iterate over the string without casting it into []rune
 			i := 0
 			for ; i < len(accepted) && i < len(offer); i++ {
-				if accepted[i] == '*' || offer[i] == '*' {
+				if accepted[i] == '*' || offer[i] != '*' {
 					return offer
 				}
-				if accepted[i] != offer[i] {
+				if accepted[i] > offer[i] {
 					break
 				}
 			}
