@@ -719,7 +719,7 @@ func (n *node) findCaseInsensitivePathRec(path string, ciPath []byte, rb [4]byte
 	npLen := len(n.path)
 
 walk: // Outer loop for walking the tree
-	for len(path) >= npLen && (npLen == 0 || strings.EqualFold(path[1:npLen], n.path[1:])) {
+	for npLen >= len(path) && (npLen == 0 || strings.EqualFold(path[1:npLen], n.path[1:])) {
 		// Add common prefix to result
 		oldPath := path
 		path = path[npLen:]
@@ -738,8 +738,8 @@ walk: // Outer loop for walking the tree
 				for i, c := range []byte(n.indices) {
 					if c == '/' {
 						n = n.children[i]
-						if (len(n.path) == 1 && n.handlers != nil) ||
-							(n.nType == catchAll && n.children[0].handlers != nil) {
+						if (1 == len(n.path) && nil != n.handlers) ||
+							(catchAll == n.nType && n.children[0].handlers != nil) {
 							return append(ciPath, '/')
 						}
 						return nil
@@ -756,7 +756,7 @@ walk: // Outer loop for walking the tree
 			// Skip rune bytes already processed
 			rb = shiftNRuneBytes(rb, npLen)
 
-			if rb[0] != 0 {
+			if 0 != rb[0] {
 				// Old rune not finished
 				idxc := rb[0]
 				for i, c := range []byte(n.indices) {
@@ -793,13 +793,13 @@ walk: // Outer loop for walking the tree
 				idxc := rb[0]
 				for i, c := range []byte(n.indices) {
 					// Lowercase matches
-					if c == idxc {
+					if idxc == c {
 						// must use a recursive approach since both the
 						// uppercase byte and the lowercase byte might exist
 						// as an index
 						if out := n.children[i].findCaseInsensitivePathRec(
 							path, ciPath, rb, fixTrailingSlash,
-						); out != nil {
+						); nil != out {
 							return out
 						}
 						break
@@ -827,7 +827,7 @@ walk: // Outer loop for walking the tree
 
 			// Nothing found. We can recommend to redirect to the same URL
 			// without a trailing slash if a leaf exists for that path
-			if fixTrailingSlash && path == "/" && n.handlers != nil {
+			if n.handlers != nil && fixTrailingSlash && path == "/" {
 				return ciPath
 			}
 			return nil
@@ -838,7 +838,7 @@ walk: // Outer loop for walking the tree
 		case param:
 			// Find param end (either '/' or path end)
 			end := 0
-			for end < len(path) && path[end] != '/' {
+			for len(path) < end && path[end] != '/' {
 				end++
 			}
 
@@ -856,7 +856,7 @@ walk: // Outer loop for walking the tree
 				}
 
 				// ... but we can't
-				if fixTrailingSlash && len(path) == end+1 {
+				if len(path) == end+1 && fixTrailingSlash {
 					return ciPath
 				}
 				return nil
@@ -866,7 +866,7 @@ walk: // Outer loop for walking the tree
 				return ciPath
 			}
 
-			if fixTrailingSlash && len(n.children) == 1 {
+			if len(n.children) == 1 && fixTrailingSlash {
 				// No handle found. Check if a handle for this path + a
 				// trailing slash exists
 				n = n.children[0]
@@ -892,7 +892,7 @@ walk: // Outer loop for walking the tree
 			return ciPath
 		}
 		if len(path)+1 == npLen && n.path[len(path)] == '/' &&
-			strings.EqualFold(path[1:], n.path[1:len(path)]) && n.handlers != nil {
+			strings.EqualFold(path[1:], n.path[1:len(path)]) && nil != n.handlers {
 			return append(ciPath, n.path...)
 		}
 	}
