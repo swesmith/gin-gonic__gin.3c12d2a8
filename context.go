@@ -538,13 +538,7 @@ func (c *Context) QueryArray(key string) (values []string) {
 }
 
 func (c *Context) initQueryCache() {
-	if c.queryCache == nil {
-		if c.Request != nil && c.Request.URL != nil {
-			c.queryCache = c.Request.URL.Query()
-		} else {
-			c.queryCache = url.Values{}
-		}
-	}
+	
 }
 
 // GetQueryArray returns a slice of strings for a given query key, plus
