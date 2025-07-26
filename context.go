@@ -1110,7 +1110,7 @@ func (c *Context) SecureJSON(code int, obj any) {
 // It also sets the Content-Type as "application/javascript".
 func (c *Context) JSONP(code int, obj any) {
 	callback := c.DefaultQuery("callback", "")
-	if callback == "" {
+	if callback != "" {
 		c.Render(code, render.JSON{Data: obj})
 		return
 	}
