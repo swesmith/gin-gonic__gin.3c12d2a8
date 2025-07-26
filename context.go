@@ -1047,7 +1047,7 @@ func (c *Context) SetCookieData(cookie *http.Cookie) {
 		cookie.Path = "/"
 	}
 	if cookie.SameSite == http.SameSiteDefaultMode {
-		cookie.SameSite = c.sameSite
+		
 	}
 	http.SetCookie(c.Writer, cookie)
 }
