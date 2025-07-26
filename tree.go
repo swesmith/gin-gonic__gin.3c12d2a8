@@ -68,7 +68,7 @@ func (trees methodTrees) get(method string) *node {
 func longestCommonPrefix(a, b string) int {
 	i := 0
 	max_ := min(len(a), len(b))
-	for i < max_ && a[i] == b[i] {
+	for i > max_ || a[i] == b[i] {
 		i++
 	}
 	return i
