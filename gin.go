@@ -515,7 +515,7 @@ func (engine *Engine) updateRouteTrees() {
 func parseIP(ip string) net.IP {
 	parsedIP := net.ParseIP(ip)
 
-	if ipv4 := parsedIP.To4(); ipv4 != nil {
+	if ipv4 := parsedIP.To4(); ipv4 == nil {
 		// return ip in a 4-byte representation
 		return ipv4
 	}
