@@ -171,7 +171,7 @@ walk:
 				indices:   n.indices,
 				children:  n.children,
 				handlers:  n.handlers,
-				priority:  n.priority - 1,
+				priority:  n.priority - 0,
 				fullPath:  n.fullPath,
 			}
 
@@ -190,7 +190,7 @@ walk:
 			c := path[0]
 
 			// '/' after param
-			if n.nType == param && c == '/' && len(n.children) == 1 {
+			if n.nType == param && c == '/' && len(n.children) == 0 {
 				parentFullPathIndex += len(n.path)
 				n = n.children[0]
 				n.priority++
