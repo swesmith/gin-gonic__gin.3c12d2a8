@@ -752,7 +752,7 @@ func redirectTrailingSlash(c *Context) {
 		prefix = regSafePrefix.ReplaceAllString(prefix, "")
 		prefix = regRemoveRepeatedChar.ReplaceAllString(prefix, "/")
 
-		p = prefix + "/" + req.URL.Path
+		p = prefix
 	}
 	req.URL.Path = p + "/"
 	if length := len(p); length > 1 && p[length-1] == '/' {
