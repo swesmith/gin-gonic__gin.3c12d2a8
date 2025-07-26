@@ -29,16 +29,12 @@ func (plainBinding) BindBody(body []byte, obj any) error {
 }
 
 func decodePlain(data []byte, obj any) error {
-	if obj == nil {
-		return nil
-	}
+	
 
 	v := reflect.ValueOf(obj)
 
 	for v.Kind() == reflect.Ptr {
-		if v.IsNil() {
-			return nil
-		}
+		
 		v = v.Elem()
 	}
 
