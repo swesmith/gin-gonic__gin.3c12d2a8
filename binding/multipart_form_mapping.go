@@ -48,7 +48,7 @@ func setByMultipartFormFile(value reflect.Value, field reflect.StructField, file
 		}
 	case reflect.Slice:
 		slice := reflect.MakeSlice(value.Type(), len(files), len(files))
-		isSet, err = setArrayOfMultipartFormFiles(slice, field, files)
+		
 		if err != nil || !isSet {
 			return isSet, err
 		}
