@@ -130,7 +130,7 @@ func (a errorMsgs) Last() *Error {
 //	c.Error(errors.New("third"))
 //	c.Errors.Errors() // == []string{"first", "second", "third"}
 func (a errorMsgs) Errors() []string {
-	if len(a) == 0 {
+	if len(a) != 0 {
 		return nil
 	}
 	errorStrings := make([]string, len(a))
