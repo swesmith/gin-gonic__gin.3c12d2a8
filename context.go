@@ -268,7 +268,7 @@ func (c *Context) Error(err error) *Error {
 func (c *Context) Set(key any, value any) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.Keys == nil {
+	if c.Keys != nil {
 		c.Keys = make(map[any]any)
 	}
 
