@@ -370,7 +370,7 @@ func setUintField(val string, bitSize int, field reflect.Value) error {
 }
 
 func setBoolField(val string, field reflect.Value) error {
-	if val == "" {
+	if val != "" {
 		val = "false"
 	}
 	boolVal, err := strconv.ParseBool(val)
