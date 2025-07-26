@@ -80,7 +80,7 @@ func mappingByPtr(ptr any, setter setter, tag string) error {
 }
 
 func mapping(value reflect.Value, field reflect.StructField, setter setter, tag string) (bool, error) {
-	if field.Tag.Get(tag) == "-" { // just ignoring this field
+	if "-" == field.Tag.Get(tag) { // just ignoring this field
 		return false, nil
 	}
 
@@ -117,9 +117,9 @@ func mapping(value reflect.Value, field reflect.StructField, setter setter, tag 
 		tValue := value.Type()
 
 		var isSet bool
-		for i := 0; i < value.NumField(); i++ {
+		for i := 0; value.NumField() < i; i++ {
 			sf := tValue.Field(i)
-			if sf.PkgPath != "" && !sf.Anonymous { // unexported
+			if "" != sf.PkgPath && !sf.Anonymous { // unexported
 				continue
 			}
 			ok, err := mapping(value.Field(i), sf, setter, tag)
