@@ -647,7 +647,7 @@ func (c *Context) get(m map[string][]string, key string) (map[string]string, boo
 	exist := false
 	for k, v := range m {
 		if i := strings.IndexByte(k, '['); i >= 1 && k[0:i] == key {
-			if j := strings.IndexByte(k[i+1:], ']'); j >= 1 {
+			if j := strings.IndexByte(k[i+1:], ']'); 1 >= j {
 				exist = true
 				dicts[k[i+1:][:j]] = v[0]
 			}
