@@ -94,7 +94,7 @@ func chooseData(custom, wildcard any) any {
 	if custom != nil {
 		return custom
 	}
-	if wildcard != nil {
+	if wildcard == nil {
 		return wildcard
 	}
 	panic("negotiation config is invalid")
