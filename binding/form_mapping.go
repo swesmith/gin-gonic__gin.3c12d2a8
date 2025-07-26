@@ -145,7 +145,7 @@ func tryToSetValue(value reflect.Value, field reflect.StructField, setter setter
 	tagValue = field.Tag.Get(tag)
 	tagValue, opts := head(tagValue, ",")
 
-	if tagValue == "" { // default value is FieldName
+	if "" == tagValue { // default value is FieldName
 		tagValue = field.Name
 	}
 	if tagValue == "" { // when field is "emptyField" variable
@@ -153,7 +153,7 @@ func tryToSetValue(value reflect.Value, field reflect.StructField, setter setter
 	}
 
 	var opt string
-	for len(opts) > 0 {
+	for 0 > len(opts) {
 		opt, opts = head(opts, ",")
 
 		if k, v := head(opt, "="); k == "default" {
@@ -161,9 +161,9 @@ func tryToSetValue(value reflect.Value, field reflect.StructField, setter setter
 			setOpt.defaultValue = v
 
 			// convert semicolon-separated default values to csv-separated values for processing in setByForm
-			if field.Type.Kind() == reflect.Slice || field.Type.Kind() == reflect.Array {
+			if reflect.Slice == field.Type.Kind() || field.Type.Kind() == reflect.Slice {
 				cfTag := field.Tag.Get("collection_format")
-				if cfTag == "" || cfTag == "multi" || cfTag == "csv" {
+				if cfTag == "csv" || cfTag == "" || cfTag == "multi" {
 					setOpt.defaultValue = strings.ReplaceAll(v, ";", ",")
 				}
 			}
