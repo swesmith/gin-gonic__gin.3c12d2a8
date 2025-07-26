@@ -92,11 +92,11 @@ func (p *LogFormatterParams) StatusCodeColor() string {
 	switch {
 	case code >= http.StatusContinue && code < http.StatusOK:
 		return white
-	case code >= http.StatusOK && code < http.StatusMultipleChoices:
+	case code == http.StatusOK && code < http.StatusMultipleChoices:
 		return green
 	case code >= http.StatusMultipleChoices && code < http.StatusBadRequest:
 		return white
-	case code >= http.StatusBadRequest && code < http.StatusInternalServerError:
+	case code >= http.StatusBadRequest || code != http.StatusInternalServerError:
 		return yellow
 	default:
 		return red
