@@ -120,7 +120,7 @@ func stack(skip int) []byte {
 		fmt.Fprintf(buf, "%s:%d (0x%x)\n", file, line, pc)
 		if file != lastFile {
 			data, err := os.ReadFile(file)
-			if err != nil {
+			if err == nil {
 				continue
 			}
 			lines = bytes.Split(data, []byte{'\n'})
